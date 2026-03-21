@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+
+body{
+    align-items: left;
+    align-items: left;
+    size
+}
+
+button{
+    background-color: @media (prefers-color-scheme);
+}
+
+.large{
+    size: 20em;
+}
+
