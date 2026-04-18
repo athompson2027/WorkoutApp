@@ -1,15 +1,15 @@
 @import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* body{
+    
+} */
 
-body{
-    align-items: left;
-    align-items: left;
-    size
-}
-
-button{
+/* button{
     background-color: @media (prefers-color-scheme);
-}
+} */
 
 .large{
     size: 20em;

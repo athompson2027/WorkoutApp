@@ -1,14 +1,15 @@
 "use client"
-import React, { useState, useEffect, useRef  } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
-import { Platform, StyleSheet, Dimensions, View, TouchableOpacity, Text } from 'react-native';
-import Stack from '@mui/material/Stack';
-import Button from '@mui/material/Button';
-import { alignContent, borderColor, color, flex, margin, padding } from '@mui/system';
+import { Platform, StyleSheet, Dimensions, View, TouchableOpacity, Text, TextInput, TouchableWithoutFeedback, Keyboard, type TextProps} from 'react-native';
+// import Stack from '@mui/material/Stack';
+// import Button from '@mui/material/Button';
+// import { alignContent, borderColor, color, flex, margin, padding } from '@mui/system';
 import { useThemeColor } from '@/hooks/use-theme-color';
 import { useTheme } from '@mui/material/styles';
+import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 
-
+import css from "@/global.css";
 
 import { Collapsible } from '@/components/ui/collapsible';
 import { ExternalLink } from '@/components/external-link';
@@ -17,9 +18,9 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { IconSymbol } from '@/components/ui/icon-symbol';
 import { Fonts } from '@/constants/theme';
-import DirectionsRunIcon from '@mui/icons-material/DirectionsRun';
-import DirectionsBikeIcon from '@mui/icons-material/DirectionsBike';
-import HikingIcon from '@mui/icons-material/Hiking';
+// import DirectionsRunIcon from '@mui/icons-material/DirectionsRun';
+// import DirectionsBikeIcon from '@mui/icons-material/DirectionsBike';
+// import HikingIcon from '@mui/icons-material/Hiking';
 
 export default function WorkoutTab() {
   const [running, setRunning] = useState(true);
@@ -37,9 +38,12 @@ export default function WorkoutTab() {
   const [seconds, setSeconds] = useState(0);
   const [ms, setMs] = useState(0);
   const id = useRef(0);
+
+  const [distance, setDistance] = useState("");
+
   
   const theme = useTheme();
-    // const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
+  const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
 
 
   function run(){
@@ -91,6 +95,12 @@ export default function WorkoutTab() {
 
   }
 
+  const handleDistance = (value) => {
+    const num = value.replace(/[^0-9]/g, "");
+    setDistance(num);
+    // console.log(distance);
+  }
+
   
 
   useEffect (() =>  {
@@ -117,22 +127,23 @@ export default function WorkoutTab() {
 
 
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+      headerBackgroundColor={{ light: color, dark: color }}
+      //theme.colors.primary
       headerImage={
         running ? 
           <View> 
-            <DirectionsRunIcon sx={{ fontSize: '17rem'}}></DirectionsRunIcon>
+            <MaterialDesignIcons name="run" color="#000000" size={270} />
           </View>
                 
         :
         biking ?
           <View> 
-            <DirectionsBikeIcon sx={{ fontSize: '17rem'}}></DirectionsBikeIcon>
+            <MaterialDesignIcons name="bike" color="#000000" size={270} />
           </View>
                 
         :
           <View>
-            <HikingIcon sx={{ fontSize: '17rem'}}> </HikingIcon>
+            <MaterialDesignIcons name="hiking" color="#000000" size={270} />
           </View>
 
 
@@ -143,42 +154,44 @@ export default function WorkoutTab() {
         </ThemedText>
       </ThemedView>
 
-      <TouchableOpacity onPress={run}><ThemedText style={styles.medium}>Running Exercise</ThemedText></TouchableOpacity>
-      <TouchableOpacity onPress={bike}><ThemedText style={styles.medium}>Biking Exercise</ThemedText></TouchableOpacity>
-      <TouchableOpacity onPress={hike}><ThemedText style={styles.medium}>Hiking Exercise</ThemedText></TouchableOpacity>
+      <TouchableOpacity onPress={run}><ThemedText style={[styles.medium, styles.tab]}>Running Exercise</ThemedText></TouchableOpacity>
+      <TouchableOpacity onPress={bike}><ThemedText style={[styles.medium, styles.tab]}>Biking Exercise</ThemedText></TouchableOpacity>
+      <TouchableOpacity onPress={hike}><ThemedText style={[styles.medium, styles.tab]}>Hiking Exercise</ThemedText></TouchableOpacity>
+
+        <ThemedText style={styles.cardTitle}>Timer:</ThemedText>
+
       {
         start ?
 
-        <View>
-          <TouchableOpacity onPress={stopStopwatch}><ThemedText style={styles.medium}>Pause</ThemedText></TouchableOpacity>
+        <View style={styles.smallSpacing}>
+          <TouchableOpacity onPress={stopStopwatch}><ThemedText style={[styles.medium, styles.tab]}>Pause</ThemedText></TouchableOpacity>
           <TouchableOpacity onPress={lapStopwatch}>
-            <Text>Make Laps</Text>
+            <ThemedText style={[styles.medium, styles.tab]}>Make Laps</ThemedText>
           </TouchableOpacity>
         </View>
 
         : 
         
         <View>
-          <TouchableOpacity onPress={startStopwatch}><ThemedText style={styles.medium}>Start</ThemedText></TouchableOpacity>
+          <TouchableOpacity onPress={startStopwatch}><ThemedText style={[styles.medium, styles.tab]}>Start</ThemedText></TouchableOpacity>
         </View>
 
       }
       
-      <ThemedText style={styles.cardTitle}>Timer:</ThemedText>
       {start ?
       <View>
-        <ThemedText style={styles.timerTime}>{hour.toString().padStart(2, '0')} : {minutes.toString().padStart(2, '0')} : {seconds.toString().padStart(2, '0')} : {ms.toString().padStart(3, '0')}</ThemedText>          
+        <ThemedText style={[styles.timerTime, styles.tab]}>{hour.toString().padStart(2, '0')} : {minutes.toString().padStart(2, '0')} : {seconds.toString().padStart(2, '0')} : {ms.toString().padStart(3, '0')}</ThemedText>          
       </View>
       :
       <View>
-        <ThemedText style={styles.timerTime}>{hour.toString().padStart(2, '0')} : {minutes.toString().padStart(2, '0')} : {seconds.toString().padStart(2, '0')} : {ms.toString().padStart(3, '0')}</ThemedText>          
+        <ThemedText style={[styles.timerTime, styles.tab]}>{hour.toString().padStart(2, '0')} : {minutes.toString().padStart(2, '0')} : {seconds.toString().padStart(2, '0')} : {ms.toString().padStart(3, '0')}</ThemedText>          
       </View>
       }
 
       <View>
       {l.map((lap) => (
         <View key={lap.id}>
-          <ThemedText style={[styles.card, styles.small]}>
+          <ThemedText style={[styles.card, styles.small, styles.tab]}>
             {lap.hour.toString().padStart(2, '0')}
             :
             {lap.minutes.toString().padStart(2, '0')}
@@ -187,15 +200,15 @@ export default function WorkoutTab() {
             :
             {lap.ms.toString().padStart(3, '0')}
           </ThemedText>
-          <TouchableOpacity onPress={() => deleteLap(lap.id)}><ThemedText>Delete</ThemedText></TouchableOpacity>
+          <TouchableOpacity onPress={() => deleteLap(lap.id)}><ThemedText style ={[styles.small, styles.tab]}>Delete</ThemedText></TouchableOpacity>
         </View>
 
         ))
       }
       </View>
 
-      <ThemedText style={styles.cardTitle}>Distance:</ThemedText>
-      <ThemedText style={styles.card}>Some miles or km</ThemedText>
+      <ThemedText style={[styles.cardTitle]}>Distance:</ThemedText>
+      <ThemedText><TextInput style={[styles.tab, styles.small]} onChangeText={handleDistance} value={distance} keyboardType="numeric" placeholder="Enter numbers only" placeholderTextColor="#ffffff"></TextInput></ThemedText>
       <ThemedText style={styles.progressBarFill}>Goal - Some Percent Done</ThemedText>
       
       
@@ -248,10 +261,11 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   }, medium: {
     fontSize: 30,
-    fontWeight: '500',
+    fontWeight: '300', 
+    padding: 1,
   },small: {
     fontSize: 20,
-    fontWeight: '300',
+    fontWeight: '200',
   }, left: {
     justifyContent: 'flex-start',
     alignContent: 'flex-start',
@@ -271,14 +285,10 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     padding: 20,
     marginVertical: 10,
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 8,
-    elevation: 4,
   },
   cardTitle: {
     fontSize: 25,
-    fontWeight: '700',
+    fontWeight: '500',
     marginBottom: 5,
   }, progressBarFill: {
     display: 'flex',
@@ -288,8 +298,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   }, timerTime: {
     fontSize: 20,
-    fontWeight: '300',
+    fontWeight: '200',
     flexGrow: 10,
-    padding: 20
-  },
+    padding: 10
+  }, smallSpacing: {
+    gap: 15,
+  }, tab: {
+    paddingLeft: 15,
+  }
 });

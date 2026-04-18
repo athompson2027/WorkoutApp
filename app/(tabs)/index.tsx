@@ -21,6 +21,9 @@ export default function HomeScreen() {
         <ThemedText type="title">Welcome!</ThemedText>
         <HelloWave />
       </ThemedView>
+      <ThemedText> 
+        
+      </ThemedText>
       
     </ParallaxScrollView>
   );
